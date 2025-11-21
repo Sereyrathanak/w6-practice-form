@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <h1 class="form-title">Create Account</h1>
+            
+            <form class="account-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First name <span class="required">*</span></label>
+                        <input type="text" id="firstName" placeholder="enter your first name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last name</label>
+                        <input type="text" id="lastName" placeholder="enter your last name">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email<span class="required">*</span></label>
+                    <input type="email" id="email" placeholder="enter your email" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="password">Password <span class="required">*</span></label>
+                        <input type="password" id="password" placeholder="enter your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password <span class="required">*</span></label>
+                        <input type="password" id="confirmPassword" placeholder="enter your password again" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gender:</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="male"> Male
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="female"> Female
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Hobbies</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="hobbies" value="music"> Music
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="hobbies" value="sports"> Sports
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="hobbies" value="travel"> Travel
+                            </label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="hobbies" value="movies"> Movies
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="sourceOfIncome">Source of Income</label>
+                        <select id="sourceOfIncome">
+                            <option value="employed">Employed</option>
+                            <option value="self-employed">Self-Employed</option>
+                            <option value="business">Business</option>
+                            <option value="student">Student</option>
+                            <option value="retired">Retired</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="income">Income</label>
+                        <div class="income-container">
+                            <input type="range" id="income" min="0" max="100000" value="20000" step="1000">
+                            <span class="income-value" id="incomeValue">20K</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="profilePicture">Upload Profile Picture</label>
+                        <input type="file" id="profilePicture" accept="image/*">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" value="18" min="1" max="120">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea id="bio" rows="4" placeholder="Tell us about yourself..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Create</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const incomeSlider = document.getElementById('income');
+        const incomeValue = document.getElementById('incomeValue');
+        
+        incomeSlider.addEventListener('input', function() {
+            const value = this.value;
+            if (value >= 1000) {
+                incomeValue.textContent = Math.round(value / 1000) + 'K';
+            } else {
+                incomeValue.textContent = value;
+            }
+        });
+    </script>
+</body>
+</html>
